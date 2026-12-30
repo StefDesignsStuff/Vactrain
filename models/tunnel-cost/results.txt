@@ -1,0 +1,82 @@
+==============================================================================
+VACTRAIN TUNNEL COST MODEL  (M AUD 2025, out-turn incl. 30% indirects + 25% contingency, region x1.0)
+==============================================================================
+
+1) Does the model match real tunnels?  (M AUD per km of ONE bore)
+   project                                                                           real   model
+   EU rail tunnels, TBM single-track ~9 m (EU unit cost study, 2016)                   56      64
+   HS2 guide: civil cost per single-tunnel km, 8.8 m ID (2011)                         98      78
+   Brenner Base Tunnel: 7.7 bn EUR / ~230 km of tunnel system (2021)                   69      88
+   London Power Tunnels 2: 1 bn GBP / 32.5 km, 3-3.5 m, urban (~2020-26)               63      44
+   Las Vegas LVCC Loop: 52.5 M USD / 2 x 1.29 km, 3.66 m, incl 3 stations (2020)       39      31
+   Lee Tunnel London: 635 M GBP / 6.9 km, 7.2 m, 75-80 m deep (~2010-16)              245      92
+   Boring Co 'Prufrock' TARGET <5 M USD/mile (not achieved yet)                         5    -   
+   CO2 check - CERN CLIC drive-beam tunnel 5.6 m ID: 8,050 t CO2e/km                 8050    7803
+
+2) Cost per ROUTE km (both directions), rural, shallow, by method and tube size
+   tube ID m         twin_tbm  single_tbm_wall        twin_jack           trench   CO2 t/km (TBM | trench)
+         2.8             62.9             69.8             72.2             41.1     7885 |   7891
+         3.0             65.5             75.4             74.9             43.0     8539 |   8535
+         3.3             69.6             84.3             79.3             46.0     9547 |   9524
+         3.6             73.9             94.0             84.0             49.1    10589 |  10540
+         4.0             80.1            108.0             90.8             53.3    12030 |  11938
+         4.5             88.4            127.5            100.1             58.8    13989 |  13755
+         5.0             99.1            149.2            110.4             64.5    16695 |  15648
+         5.4            108.3            168.4            119.2             69.2    19025 |  17217
+         6.0            123.4            200.4            133.7             76.6    22798 |  19663
+
+3) Where the money goes: twin 3.0 m TBM vs trench, per route-km (out-turn M AUD)
+   twin_tbm: total 65.5
+      crew_time 17.4, m_and_e 9.8, airtight_liner 8.7, lining 7.9, relief_holes 7.7, boring 3.8, invert_floor 2.5, spoil 2.2, machine 2.1, vacuum_valves 1.9, shafts 1.6
+   single_tbm_wall (bore 6.3 m): total 75.4
+      airtight_liner 14.9, crew_time 14.3, lining 11.2, m_and_e 9.8, boring 7.4, spoil 4.3, machine 3.4, centre_wall 3.4, invert_floor 2.5, vacuum_valves 1.9, shafts 1.6, relief_holes 0.6
+   trench: total 43.0
+      pipe 17.3, m_and_e 9.8, earthworks 7.3, invert_floor 2.5, vacuum_valves 1.9, relief_holes 1.5, crossings 1.2, shafts 1.0, land 0.5
+
+4) Sydney-Melbourne (713 km: 50 km urban bored, 120 km hills bored, 543 km farmland)
+   scenario                                                         cost AUD  per km  CO2 Mt  payback
+   A. Old plan: twin 4.5 m TBM all the way                           65.1 bn      91    9.97   12.2 yr
+   B. Twin 3.0 m TBM all the way                                     48.8 bn      68    6.09    7.5 yr
+   C. One 6.3 m bore with centre wall, all the way                   55.8 bn      78   10.13   12.4 yr
+   D. Twin 3.0 m: bored in cities+hills, trench in farmland          36.6 bn      51    6.09    7.5 yr
+   E. As D, cities+hills as one bore with centre wall                38.2 bn      54    7.05    8.6 yr
+   F. As D, 2.8 m tubes (650 km/h)                                   35.0 bn      49    5.63    6.9 yr
+
+   Savings vs old plan (A):
+   B. saves   16.4 bn (25%)
+   C. saves    9.3 bn (14%)
+   D. saves   28.6 bn (44%)
+   E. saves   26.9 bn (41%)
+   F. saves   30.1 bn (46%)
+
+   CO2 payback assumes all 8.8 M yearly flyers switch (0.82 Mt/yr saved). Half switching = double the years.
+
+   TBM fleet: one 3.0 m machine digs ~10 km/yr. Scenario D bores 340 tube-km = 33 machine-years (e.g. 8 machines for ~4.2 yr).
+
+5) Breakdown of cheapest scenario (F), bn AUD:
+   pipe               8.77
+   m_and_e            6.95
+   earthworks         3.71
+   crew_time          2.88
+   shafts             2.87
+   relief_holes       2.15
+   invert_floor       1.53
+   vacuum_valves      1.39
+   airtight_liner     1.37
+   lining             1.26
+   crossings          0.66
+   boring             0.57
+   machine            0.33
+   spoil              0.33
+   land               0.26
+
+6) Sensitivity on cheapest scenario (one knob at a time):
+   region_factor = 0.6       ->   21.0 bn  (-40%),  CO2 5.63 Mt
+   region_factor = 1.5       ->   52.6 bn  (+50%),  CO2 5.63 Mt
+   contingency = 0.5       ->   42.1 bn  (+20%),  CO2 5.63 Mt
+   trench_extra_depth_m = 4.0       ->   37.0 bn  (+6%),  CO2 5.83 Mt
+   liner = membrane  ->   34.4 bn  (-2%),  CO2 5.25 Mt
+   trench_pipe = rcp       ->   34.7 bn  (-1%),  CO2 5.63 Mt
+   hole_twin_maud = 1.0       ->   39.0 bn  (+11%),  CO2 5.63 Mt
+   steel_pipe_maud_per_t = 0.0065    ->   38.9 bn  (+11%),  CO2 5.63 Mt
+   hills_km = 250       ->   38.0 bn  (+8%),  CO2 5.62 Mt
