@@ -1,0 +1,2 @@
+# Only needed for the charts. The models themselves use the Python standard library (Python 3.9+).
+matplotlib>=3.5
